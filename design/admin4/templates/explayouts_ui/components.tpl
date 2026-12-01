@@ -70,7 +70,7 @@
                 <span class="a4-muted">{'Not used'|i18n( 'design/admin/explayouts_ui/components' )}</span>
             {/if}
             </td>
-            <td class="a4-end"><a class="a4-btn a4-btn-small" href={$component.edit_url|ezurl}>{'Edit'|i18n( 'design/admin/explayouts_ui/components' )}<span class="a4-sr-only"> {$component.name|wash}</span></a></td>
+            <td class="a4-end"><a class="a4-btn a4-btn-small" href={$component.edit_url|ezurl}><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit'|i18n( 'design/admin/explayouts_ui/components' )}<span class="a4-sr-only"> {$component.name|wash}</span></a></td>
         </tr>
     {/foreach}
     </tbody>

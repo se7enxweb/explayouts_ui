@@ -9,8 +9,8 @@
                     <h2 class="a4-h2">{if eq($ruleId,'new')}{'New mapping'|i18n( 'design/admin/explayouts_ui/rule_detail' )}{else}{'Mapping details'|i18n( 'design/admin/explayouts_ui/rule_detail' )}{/if}</h2>
                     {if $canEdit}
                         <div class="nl-rule-actions a4-actions">
-                            <button type="button" class="a4-btn js-rule-edit" data-action="discard">{'Cancel'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</button>
-                            <button type="submit" name="{if eq($ruleId,'new')}AddRule{else}SaveRule{/if}" class="a4-btn a4-btn-primary js-rule-edit" data-action="publish">{if eq($ruleId,'new')}{'Add mapping'|i18n( 'design/admin/explayouts_ui/rule_detail' )}{else}{'Save changes'|i18n( 'design/admin/explayouts_ui/rule_detail' )}{/if}</button>
+                            <button type="button" class="a4-btn js-rule-edit" data-action="discard"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</button>
+                            <button type="submit" name="{if eq($ruleId,'new')}AddRule{else}SaveRule{/if}" class="a4-btn a4-btn-primary js-rule-edit" data-action="publish">{if eq($ruleId,'new')}<span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Add mapping'|i18n( 'design/admin/explayouts_ui/rule_detail' )}{else}<span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save changes'|i18n( 'design/admin/explayouts_ui/rule_detail' )}{/if}</button>
                         </div>
                     {/if}
                     <button type="button" class="js-toggle-body explayouts-a4-close" title="{'Close'|i18n( 'design/admin/explayouts_ui/rule_list' )}"><span aria-hidden="true">&times;</span><span class="a4-sr-only">{'Close'|i18n( 'design/admin/explayouts_ui/rule_list' )}</span></button>
@@ -43,7 +43,7 @@
                         </div>
 
                         <div class="nl-layout-options">
-                            <a href={concat('explayouts_ui_api/app#layout/',$rule.layout_id)|ezurl} class="a4-btn a4-btn-small js-open-ngl">{'Edit layout'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</a>
+                            <a href={concat('explayouts_ui_api/app#layout/',$rule.layout_id)|ezurl} class="a4-btn a4-btn-small js-open-ngl"><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit layout'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</a>
                         </div>
 
                         {if and(is_set($rule),$rule.description|ne(''))}
@@ -127,7 +127,7 @@
                                         {else}
                                             <span class="settings-value editable-value js-setting-edit" data-setting-type="target" data-setting-id=""><strong>{$targetItemLabel|wash}:</strong> <input class="a4-input" type="text" name="TargetValue[]" value="{$t.target_value|wash}" size="40" title="{$targetDisplayValue|wash}" aria-label="{$targetItemLabel|wash}" /></span>
                                         {/if}
-                                        <button type="button" class="remove-setting js-remove-row a4-btn a4-btn-small a4-btn-outline-danger">{'Delete'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</button>
+                                        <button type="button" class="remove-setting js-remove-row a4-btn a4-btn-small a4-btn-outline-danger"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Delete'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</button>
                                     </li>
                                     {undef $targetItemLabel}
                                     {undef $targetDisplayValue}
@@ -147,7 +147,7 @@
                                                 {/foreach}
                                             </select>
                                         {/if}
-                                        <button type="button" class="a4-btn a4-btn-small js-add-target" data-rule-id="{$ruleId|wash}" {if and(ne($targetType,'null'),count($targets)|gt(0))}data-target-type="{$targetType|wash}"{/if}>
+                                        <button type="button" class="a4-btn a4-btn-small js-add-target" data-rule-id="{$ruleId|wash}" {if and(ne($targetType,'null'),count($targets)|gt(0))}data-target-type="{$targetType|wash}"{/if}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>
                                             {'Add target'|i18n( 'design/admin/explayouts_ui/rule_detail' )}
                                         </button>
                                     </div>
@@ -186,7 +186,7 @@
                                                 <input class="a4-input" type="text" name="ConditionValue[]" value="{$c.condition_value|wash}" size="50" title="{$conditionDisplayValue|wash}" aria-label="{$conditionItemLabel|wash}" />
                                             {/if}
                                         </span>
-                                        <button type="button" class="remove-setting js-remove-row a4-btn a4-btn-small a4-btn-outline-danger">{'Delete'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</button>
+                                        <button type="button" class="remove-setting js-remove-row a4-btn a4-btn-small a4-btn-outline-danger"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Delete'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</button>
                                     </li>
                                     {undef $conditionDisplayType}
                                     {undef $conditionItemLabel}
@@ -207,7 +207,7 @@
                                                 {undef $conditionOptionLabel}
                                             {/foreach}
                                         </select>
-                                        <button type="button" class="a4-btn a4-btn-small js-add-condition" data-rule-id="{$ruleId|wash}">
+                                        <button type="button" class="a4-btn a4-btn-small js-add-condition" data-rule-id="{$ruleId|wash}"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>
                                             {'Add condition'|i18n( 'design/admin/explayouts_ui/rule_detail' )}
                                         </button>
                                     </div>

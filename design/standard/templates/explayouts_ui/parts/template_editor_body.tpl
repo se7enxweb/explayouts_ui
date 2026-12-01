@@ -16,7 +16,7 @@
         <h2 class="a4-h3" id="te-list-title">{'Templates'|i18n( 'design/admin/explayouts_ui/template_editor' )}</h2>
         <span class="a4-badge">{$template_count|wash}</span>
         {if $allow_new_templates}
-        <div class="a4-card-actions"><button type="button" class="a4-btn a4-btn-small" id="te-new">{'New template'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button></div>
+        <div class="a4-card-actions"><button type="button" class="a4-btn a4-btn-small" id="te-new"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New template'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button></div>
         {/if}
     </div>
     <form class="a4-filterbar explayouts-te-filters explayouts-te-siteaccess" method="post" action={'explayouts_ui/template_editor'|ezurl}>
@@ -26,7 +26,7 @@
                 <select class="a4-input" id="te-siteaccess" name="SiteAccess">
                     {foreach $siteaccesses as $name}<option value="{$name|wash}"{if eq( $name, $siteaccess )} selected="selected"{/if}>{$name|wash}</option>{/foreach}
                 </select>
-                <button type="submit" class="a4-btn a4-btn-small" name="ChooseSiteAccessButton" value="1">{'Show'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
+                <button type="submit" class="a4-btn a4-btn-small" name="ChooseSiteAccessButton" value="1"><span class="a4-icon a4-bi-search" aria-hidden="true"></span>{'Show'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
             </div>
         </div>
     </form>
@@ -72,8 +72,8 @@
         </div>
         {if $can_edit}
         <div class="a4-card-actions">
-            <button type="button" class="a4-btn" id="te-review-open" disabled="disabled">{'Review changes'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
-            <button type="button" class="a4-btn a4-btn-primary" id="te-save" disabled="disabled" aria-keyshortcuts="Control+S Meta+S">{'Save'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
+            <button type="button" class="a4-btn" id="te-review-open" disabled="disabled"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Review changes'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
+            <button type="button" class="a4-btn a4-btn-primary" id="te-save" disabled="disabled" aria-keyshortcuts="Control+S Meta+S"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
         </div>
         {/if}
     </div>
@@ -85,7 +85,7 @@
         <div class="explayouts-te-override" id="te-override-box" hidden="hidden">
             <label class="a4-label" for="te-override-target">{'Create override in'|i18n( 'design/admin/explayouts_ui/template_editor' )}</label>
             <select class="a4-input" id="te-override-target"></select>
-            <button type="button" class="a4-btn a4-btn-small a4-btn-primary" id="te-override">{'Create override'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
+            <button type="button" class="a4-btn a4-btn-small a4-btn-primary" id="te-override"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create override'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
         </div>
     </div>
     {/if}
@@ -105,7 +105,7 @@
             <summary>{'Revert to original'|i18n( 'design/admin/explayouts_ui/template_editor' )}</summary>
             <div>
                 <p>{'The template goes back to the original the editor kept before its first change. The version saved now stays in the backup.'|i18n( 'design/admin/explayouts_ui/template_editor' )}</p>
-                <button type="button" class="a4-btn a4-btn-danger" id="te-revert">{'Revert to original'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
+                <button type="button" class="a4-btn a4-btn-danger" id="te-revert"><span class="a4-icon a4-bi-arrow-counterclockwise" aria-hidden="true"></span>{'Revert to original'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
             </div>
         </details>
         {/if}
@@ -130,8 +130,8 @@
     <div id="te-review-checks"></div>
     <div class="explayouts-te-diff" id="te-review-diff" tabindex="0" role="region" aria-label="{'Differences'|i18n( 'design/admin/explayouts_ui/template_editor' )}"></div>
     <div class="a4-actions explayouts-te-dialog-actions">
-        <button type="button" class="a4-btn" id="te-review-close">{'Close'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
-        <button type="button" class="a4-btn a4-btn-primary" id="te-review-save">{'Save'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
+        <button type="button" class="a4-btn" id="te-review-close"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Close'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
+        <button type="button" class="a4-btn a4-btn-primary" id="te-review-save"><span class="a4-icon a4-bi-floppy" aria-hidden="true"></span>{'Save'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
     </div>
 </dialog>
 {/if}
@@ -145,8 +145,8 @@
         <p class="a4-help" id="te-new-help">{'From the installation root, inside one of the folders listed here, ending in .tpl.'|i18n( 'design/admin/explayouts_ui/template_editor' )}</p>
     </div>
     <div class="a4-actions explayouts-te-dialog-actions">
-        <button type="button" class="a4-btn" id="te-new-cancel">{'Cancel'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
-        <button type="button" class="a4-btn a4-btn-primary" id="te-new-create">{'Create'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
+        <button type="button" class="a4-btn" id="te-new-cancel"><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
+        <button type="button" class="a4-btn a4-btn-primary" id="te-new-create"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create'|i18n( 'design/admin/explayouts_ui/template_editor' )}</button>
     </div>
 </dialog>
 {/if}

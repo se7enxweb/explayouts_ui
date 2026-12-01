@@ -15,7 +15,7 @@
     <p class="a4-meta">{'A mapping links a layout to pages: the first enabled mapping by priority whose targets and conditions match the page wins.'|i18n( 'design/admin/explayouts_ui/rule_list' )}</p>
     {if $canEdit}
     <div class="a4-actions">
-        <button type="button" class="a4-btn a4-btn-primary js-add-rule">{'New mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
+        <button type="button" class="a4-btn a4-btn-primary js-add-rule"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
     </div>
     {/if}
 </div>
@@ -74,15 +74,15 @@
             </dl>
             <div class="a4-actions">
                 <button type="button" class="a4-btn a4-btn-small js-toggle-body">{'Details'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
-                {if $layout}<a class="a4-btn a4-btn-small" href={concat( 'explayouts_ui_api/app#layout/', $rule.layout_id )|ezurl}>{'Edit layout'|i18n( 'design/admin/explayouts_ui/rule_list' )}</a>{/if}
+                {if $layout}<a class="a4-btn a4-btn-small" href={concat( 'explayouts_ui_api/app#layout/', $rule.layout_id )|ezurl}><span class="a4-icon a4-bi-pencil" aria-hidden="true"></span>{'Edit layout'|i18n( 'design/admin/explayouts_ui/rule_list' )}</a>{/if}
                 {if $canEdit}
-                <button type="button" class="a4-btn a4-btn-small a4-btn-ghost js-link-layout">{if $layout}{'Link other layout'|i18n( 'design/admin/explayouts_ui/rule_list' )}{else}{'Link layout'|i18n( 'design/admin/explayouts_ui/rule_list' )}{/if}</button>
+                <button type="button" class="a4-btn a4-btn-small js-link-layout"><span class="a4-icon a4-bi-link-45deg" aria-hidden="true"></span>{if $layout}{'Link other layout'|i18n( 'design/admin/explayouts_ui/rule_list' )}{else}{'Link layout'|i18n( 'design/admin/explayouts_ui/rule_list' )}{/if}</button>
                 <details class="a4-fold explayouts-a4-more">
                     <summary>{'More actions'|i18n( 'design/admin/explayouts_ui/rule_list' )}</summary>
                     <div class="a4-fold-body a4-actions">
                         <form method="post" action={'explayouts_ui/rule_list'|ezurl}>
                             <input type="hidden" name="CopyRuleID" value="{$rule.id|wash}" />
-                            <button type="submit" name="CopyRule" class="a4-btn a4-btn-small">{'Duplicate mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
+                            <button type="submit" name="CopyRule" class="a4-btn a4-btn-small"><span class="a4-icon a4-bi-files" aria-hidden="true"></span>{'Duplicate mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
                         </form>
                         <form method="post" action={'explayouts_ui/rule_list'|ezurl}>
                             <input type="hidden" name="RuleID" value="{$rule.id|wash}" />
@@ -104,7 +104,7 @@
                         {/if}
                         <form method="post" action={'explayouts_ui/rule_list'|ezurl} data-explayouts-confirm="{'Delete this mapping?'|i18n( 'design/admin/explayouts_ui/rule_list' )|wash}">
                             <input type="hidden" name="DeleteRuleID" value="{$rule.id|wash}" />
-                            <button type="submit" name="DeleteRule" class="a4-btn a4-btn-small a4-btn-outline-danger">{'Delete mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
+                            <button type="submit" name="DeleteRule" class="a4-btn a4-btn-small a4-btn-outline-danger"><span class="a4-icon a4-bi-trash" aria-hidden="true"></span>{'Delete mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
                         </form>
                     </div>
                 </details>

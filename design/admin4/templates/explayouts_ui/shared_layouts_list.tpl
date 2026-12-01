@@ -11,7 +11,7 @@
 <div class="a4-toolbar">
     <p class="a4-meta">{'Layouts whose zones other layouts link to.'|i18n( 'design/admin/explayouts_ui/shared_layouts_list' )}</p>
     <div class="a4-actions">
-        <a class="a4-btn a4-btn-primary" href={'explayouts_ui_api/app#layout'|ezurl}>{'New shared layout'|i18n( 'design/admin/explayouts_ui/shared_layouts_list' )}</a>
+        <a class="a4-btn a4-btn-primary" href={'explayouts_ui_api/app#layout'|ezurl}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New shared layout'|i18n( 'design/admin/explayouts_ui/shared_layouts_list' )}</a>
     </div>
 </div>
 
@@ -28,7 +28,7 @@
             <p class="a4-meta"><code class="a4-code">{$layout.identifier|wash}</code> &middot; <span class="a4-tag">{$layout.layout_type|wash}</span> &middot; {$layout.modified|datetime( 'custom', '%Y-%m-%d %H:%i' )} &middot; {'%count references'|i18n( 'design/admin/explayouts_ui/shared_layouts_list',, hash( '%count', first_set( $shared_counts[$layout.id], 0 ) ) )}</p>
         </div>
         <div class="a4-actions">
-            <a class="a4-btn a4-btn-small a4-btn-ghost" href={concat( 'explayouts_ui/layout_preview/', $layout.id, '/', $layout.status )|ezurl} target="_blank">{'Preview'|i18n( 'design/admin/explayouts_ui/shared_layouts_list' )}</a>
+            <a class="a4-btn a4-btn-small a4-btn-ghost" href={concat( 'explayouts_ui/layout_preview/', $layout.id, '/', $layout.status )|ezurl} target="_blank"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview'|i18n( 'design/admin/explayouts_ui/shared_layouts_list' )}</a>
         </div>
     </li>
 {/foreach}

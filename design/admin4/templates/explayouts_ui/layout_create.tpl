@@ -31,8 +31,8 @@
         <textarea class="a4-input" id="layout-description" name="Description" rows="4"></textarea>
     </div>
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="CreateLayout">{'Create layout'|i18n( 'design/admin/explayouts_ui/layout_create' )}</button>
-        <a class="a4-btn" href={'explayouts_ui/layout_list'|ezurl}>{'Cancel'|i18n( 'design/admin/explayouts_ui/layout_create' )}</a>
+        <button class="a4-btn a4-btn-primary" type="submit" name="CreateLayout"><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'Create layout'|i18n( 'design/admin/explayouts_ui/layout_create' )}</button>
+        <a class="a4-btn" href={'explayouts_ui/layout_list'|ezurl}><span class="a4-icon a4-bi-x-lg" aria-hidden="true"></span>{'Cancel'|i18n( 'design/admin/explayouts_ui/layout_create' )}</a>
     </div>
 </form>
 

@@ -12,7 +12,7 @@
 <div class="a4-toolbar">
     <p class="a4-meta">{'Layouts arrange zones and blocks on a page; mappings decide on which pages a layout is used.'|i18n( 'design/admin/explayouts_ui/dashboard' )}</p>
     <div class="a4-actions">
-        <a class="a4-btn a4-btn-primary" href={'explayouts_ui_api/app#layout'|ezurl}>{'New layout'|i18n( 'design/admin/explayouts_ui/dashboard' )}</a>
+        <a class="a4-btn a4-btn-primary" href={'explayouts_ui_api/app#layout'|ezurl}><span class="a4-icon a4-bi-plus-lg" aria-hidden="true"></span>{'New layout'|i18n( 'design/admin/explayouts_ui/dashboard' )}</a>
         <a class="a4-btn" href={'explayouts_ui/layout_list'|ezurl}>{'Layouts'|i18n( 'design/admin/explayouts_ui/dashboard' )}</a>
         <a class="a4-btn" href={'explayouts_ui/rule_list'|ezurl}>{'Rules'|i18n( 'design/admin/explayouts_ui/dashboard' )}</a>
         <a class="a4-btn" href={'explayouts_ui/template_editor/'|ezurl}>{'Template editor'|i18n( 'design/admin/explayouts_ui/dashboard' )}</a>
