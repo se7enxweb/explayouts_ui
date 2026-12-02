@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.37 (2026-12-02)
+
+- Updated: The admin4 templates, the template editor and the stylesheet use the admin4 palette tokens instead of fixed
+  colours, and the action buttons carry their Bootstrap icons (pull request #18 by ekke).
+- Updated: Deactivate mapping (`pause-fill`), Enable mapping (`play-fill`), Clear layout cache (`arrow-clockwise`) and
+  Submit on the components page (`check-lg`) carry their icons; `explayouts-ui.css` of the legacy admin design takes
+  its last fixed colours from the admin tokens.
+
 ## 1.3.35 (2026-11-25)
 
 - Updated: The layout preview renders in the site the layout belongs to, when explayouts 1.4.52 or later tells it (resolveForLayout()); an older explayouts keeps the preview in the administration's preview siteaccess (pull request #17).
