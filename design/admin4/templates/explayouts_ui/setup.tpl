@@ -26,12 +26,12 @@
 <form method="post" action={'explayouts_ui/setup'|ezurl}>
     <div class="a4-actions">
         <button class="a4-btn a4-btn-primary" type="submit" name="InstallSchema" value="1">{'Install / update schema'|i18n( 'design/admin/explayouts_ui/setup' )}</button>
-        <a class="a4-btn" href={'explayouts_ui/layout_list'|ezurl}>{'Back to layouts'|i18n( 'design/admin/explayouts_ui/setup' )}</a>
+        <a class="a4-btn" href={'explayouts_ui/layout_list'|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to layouts'|i18n( 'design/admin/explayouts_ui/setup' )}</a>
     </div>
 </form>
 {else}
 <div class="a4-notice is-warn">{'Could not determine a supported schema file for this database.'|i18n( 'design/admin/explayouts_ui/setup' )}</div>
-<p><a class="a4-btn" href={'explayouts_ui/layout_list'|ezurl}>{'Back to layouts'|i18n( 'design/admin/explayouts_ui/setup' )}</a></p>
+<p><a class="a4-btn" href={'explayouts_ui/layout_list'|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to layouts'|i18n( 'design/admin/explayouts_ui/setup' )}</a></p>
 {/if}
 
 </div></div></div>
