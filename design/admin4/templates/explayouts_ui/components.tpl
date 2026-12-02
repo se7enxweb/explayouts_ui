@@ -35,7 +35,7 @@
     </div>
     <div class="a4-field">
         <label class="a4-check"><input type="checkbox" name="component_filter[showOnlyUnused]" value="1"{if $filter_show_only_unused} checked="checked"{/if} /> {'Show only unused'|i18n( 'design/admin/explayouts_ui/components' )}</label>
-        <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary">{'Submit'|i18n( 'design/admin/explayouts_ui/components' )}</button></div>
+        <div class="a4-actions"><button type="submit" class="a4-btn a4-btn-primary"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'Submit'|i18n( 'design/admin/explayouts_ui/components' )}</button></div>
     </div>
 </form>
 

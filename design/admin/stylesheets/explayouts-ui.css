@@ -39,7 +39,7 @@ html:has(#page.ezexplayoutsuinavigationpart)::-webkit-scrollbar, html:has(#page.
     width: 100%;
     height: auto;
     background: transparent;
-    color: #fff;
+    color: var(--a4-on-accent, #fff);
     padding: .5rem 0;
     font-family: Roboto, Helvetica Neue, sans-serif;
     font-size: .8125rem;
@@ -52,7 +52,7 @@ html:has(#page.ezexplayoutsuinavigationpart)::-webkit-scrollbar, html:has(#page.
     align-items: center;
     gap: .5rem;
     padding: .6rem .75rem;
-    color: #cbd5e1;
+    color: color-mix(in srgb, var(--a4-on-accent, #fff) 80%, transparent);
     text-decoration: none;
     transition: background var(--a4-duration, .15s) ease, color var(--a4-duration, .15s) ease;
     white-space: nowrap;
@@ -62,8 +62,8 @@ html:has(#page.ezexplayoutsuinavigationpart)::-webkit-scrollbar, html:has(#page.
 
 #leftmenu .explayouts-sidebar a:hover,
 #leftmenu .explayouts-sidebar a.active {
-    background: #2563eb;
-    color: #fff;
+    background: var(--a4-accent-strong, #c2410c);
+    color: var(--a4-on-accent, #fff);
 }
 
 #leftmenu .explayouts-sidebar a .material-icons {
@@ -142,7 +142,7 @@ html:has(#page.ezexplayoutsuinavigationpart)::-webkit-scrollbar, html:has(#page.
     margin: 20px auto 0;
     background: var(--a4-card, #fff);
     padding: 30px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    box-shadow: var(--a4-shadow-m, 0 4px 20px rgba(0, 0, 0, 0.1));
     border-radius: var(--a4-radius-s, 4px);
 }
 

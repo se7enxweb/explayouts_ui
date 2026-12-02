@@ -87,9 +87,9 @@
                         <form method="post" action={'explayouts_ui/rule_list'|ezurl}>
                             <input type="hidden" name="RuleID" value="{$rule.id|wash}" />
                             {if $rule.enabled}
-                            <button type="submit" name="DisableRule" class="a4-btn a4-btn-small">{'Deactivate mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
+                            <button type="submit" name="DisableRule" class="a4-btn a4-btn-small"><span class="a4-icon a4-bi-pause-fill" aria-hidden="true"></span>{'Deactivate mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
                             {else}
-                            <button type="submit" name="EnableRule" class="a4-btn a4-btn-small">{'Enable mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
+                            <button type="submit" name="EnableRule" class="a4-btn a4-btn-small"><span class="a4-icon a4-bi-play-fill" aria-hidden="true"></span>{'Enable mapping'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
                             {/if}
                         </form>
                         {if $layout}
@@ -99,7 +99,7 @@
                         </form>
                         <form method="post" action={'explayouts_ui/rule_list'|ezurl}>
                             <input type="hidden" name="RuleID" value="{$rule.id|wash}" />
-                            <button type="submit" name="ClearLayoutCache" class="a4-btn a4-btn-small">{'Clear layout cache'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
+                            <button type="submit" name="ClearLayoutCache" class="a4-btn a4-btn-small"><span class="a4-icon a4-bi-arrow-clockwise" aria-hidden="true"></span>{'Clear layout cache'|i18n( 'design/admin/explayouts_ui/rule_list' )}</button>
                         </form>
                         {/if}
                         <form method="post" action={'explayouts_ui/rule_list'|ezurl} data-explayouts-confirm="{'Delete this mapping?'|i18n( 'design/admin/explayouts_ui/rule_list' )|wash}">
