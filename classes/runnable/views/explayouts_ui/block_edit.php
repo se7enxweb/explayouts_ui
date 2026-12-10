@@ -30,8 +30,8 @@ class BlockEdit extends \Exponential\Runnable\ModuleView
         $block = \expLayoutsBlock::fetch( $blockId );
         if ( !$block )
             return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_NOT_FOUND, 'kernel' ) );
-        // the block's parameters are the main-language texts: a right limited by language needs the main language
-        if ( !\expLayoutsLanguageAccess::canEditLayout( 'explayouts_ui', \expLayoutsLayout::fetch( (int)$block->attribute( 'layout_id' ) ) ) )
+        // the block's parameters are the main-language texts of the row that is written: a right limited by language needs the main language of that row
+        if ( !\expLayoutsLanguageAccess::canEditRow( 'explayouts_ui', \expLayoutsLayout::fetch( (int)$block->attribute( 'layout_id' ) ) ) )
             return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' ) );
 
         $handler = \expLayoutsBlockHandlerFactory::get( $block->attribute( 'definition_identifier' ) );
