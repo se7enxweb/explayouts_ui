@@ -5,6 +5,8 @@
 
 <div class="ng-layouts-app explui-page-dashboard">
     <div class="layouts-content">
+{if $schema_upgrade_notice}<div class="message-warning">{$schema_upgrade_notice|wash}</div>{/if}
+
         <div class="layouts-header">
             <h2 class="layouts-title">{'Layouts Dashboard'|i18n( 'design/admin/explayouts_ui/dashboard' )}</h2>
             <div class="layouts-controls">

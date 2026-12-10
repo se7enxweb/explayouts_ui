@@ -21,7 +21,8 @@ class LayoutCreate extends \Exponential\Runnable\ModuleView
         $http = \eZHTTPTool::instance();
         $module = $Params['Module'];
 
-        if ( !\eZUser::currentUser()->hasAccessTo( 'explayouts', 'edit' ) )
+        // a new layout starts in the site's main language
+        if ( !\expLayoutsLanguageAccess::canEdit( 'explayouts_ui', \expLayoutsLayout::siteMainLanguageCode() ) )
         {
             return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' ) );
         }

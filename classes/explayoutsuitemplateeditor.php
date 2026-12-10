@@ -871,11 +871,13 @@ class expLayoutsUiTemplateEditor extends expLayoutsTemplateEditor
         return is_string( $posted ) && $posted !== '' && hash_equals( $expected, $posted );
     }
 
-    /** Whether the current user has explayouts_ui/edit. */
+    /**
+     * Whether the current user has explayouts_ui/edit without a Language limitation: templates belong to no single
+     * layout language.
+     */
     public static function currentUserCanEdit()
     {
-        $access = eZUser::currentUser()->hasAccessTo( 'explayouts_ui', 'edit' );
-        return isset( $access['accessWord'] ) && $access['accessWord'] !== 'no';
+        return expLayoutsLanguageAccess::canEdit( 'explayouts_ui', null );
     }
 
     // ---------------------------------------------------------------- used by

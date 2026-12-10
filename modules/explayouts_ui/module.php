@@ -108,6 +108,13 @@ $ViewList['components'] = array(
 
 $FunctionList = array();
 $FunctionList['read'] = array();
-$FunctionList['edit'] = array();
+// Optional: limits editing to the content languages named (see expLayoutsLanguageAccess in explayouts).
+$FunctionList['edit'] = array( 'Language' => array(
+    'name' => 'Language',
+    'values' => array(),
+    'class' => 'eZContentLanguage',
+    'function' => 'fetchLimitationList',
+    'parameter' => array( false )
+) );
 $FunctionList['transfer_export'] = array();
 $FunctionList['transfer_import'] = array();

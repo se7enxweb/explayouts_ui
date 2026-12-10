@@ -8,6 +8,8 @@
 </div></div>
 
 <div class="box-bc"><div class="box-ml"><div class="box-content">
+{if $schema_upgrade_notice}<div class="a4-notice is-warn" role="alert">{$schema_upgrade_notice|wash}</div>{/if}
+
 
 <div class="a4-toolbar">
     <p class="a4-meta">{'Layouts arrange zones and blocks on a page; mappings decide on which pages a layout is used.'|i18n( 'design/admin/explayouts_ui/dashboard' )}</p>
