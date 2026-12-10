@@ -48,7 +48,8 @@ class Dashboard extends \Exponential\Runnable\ModuleView
             'collections' => expModuleViewExplayoutsUiDashboardTableCount( 'explayouts_collection' ),
         );
 
-        $recentLayouts = \eZPersistentObject::fetchObjectList(
+        // the layout definition names a column an old schema does not have
+        $recentLayouts = \expLayoutsSchemaUpgrade::isPending() ? array() : \eZPersistentObject::fetchObjectList(
             \expLayoutsLayout::definition(),
             null,
             null,
@@ -57,7 +58,9 @@ class Dashboard extends \Exponential\Runnable\ModuleView
             true
         );
 
+        $upgradePending = \expLayoutsSchemaUpgrade::isPending();
         $tpl = \eZTemplate::factory();
+        $tpl->setVariable( 'schema_upgrade_notice', $upgradePending ? \expLayoutsSchemaUpgrade::pendingNotice() : '' );
         $tpl->setVariable( 'counts', $counts );
         $tpl->setVariable( 'recent_layouts', $recentLayouts );
 

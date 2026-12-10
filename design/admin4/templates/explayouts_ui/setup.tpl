@@ -9,6 +9,7 @@
 
 <div class="box-bc"><div class="box-ml"><div class="box-content">
 
+{if $schema_upgrade_notice}<div class="a4-notice is-warn" role="alert">{$schema_upgrade_notice|wash}</div>{/if}
 {if $message}<div class="a4-notice is-ok" role="status">{$message|wash}</div>{/if}
 {if $error}<div class="a4-notice is-bad" role="alert">{$error|wash}</div>{/if}
 

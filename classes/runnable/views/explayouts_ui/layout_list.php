@@ -114,9 +114,11 @@ class LayoutList extends \Exponential\Runnable\ModuleView
         $layoutService = new \expLayoutsCoreLayoutService();
 
         $http = \eZHTTPTool::instance();
-        if ( \eZUser::currentUser()->hasAccessTo( 'explayouts', 'edit' ) && $http->hasPostVariable( 'DeleteLayout' ) )
+        if ( $http->hasPostVariable( 'DeleteLayout' ) )
         {
             $deleteId = (int)$http->postVariable( 'DeleteLayoutID' );
+            if ( !\expLayoutsLanguageAccess::canEditLayout( 'explayouts_ui', \expLayoutsLayout::fetch( $deleteId ) ) )
+                return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' ) );
             if ( $layoutService->delete( $deleteId ) )
                 $message = \ezpI18n::tr( 'design/admin/explayouts_ui/layout_list', 'Layout deleted.' );
             else
