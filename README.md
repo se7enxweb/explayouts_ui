@@ -150,6 +150,15 @@ This extension is the legacy (server-rendered) UI. For visual drag-and-drop edit
 
 See [doc/USAGE.md](doc/USAGE.md) for exhaustive scenarios: all screens and URLs, the relationship to the modern editor, the shipped assets, and the full customization guide covering the settings layer (INI cascade — renaming/hiding menu entries via `menu.ini` overrides, policy-driven visibility), the template layer (design override cascade for `design/admin/templates/explayouts_ui/` and `templates/parts/`) and the PHP layer (building your own module views on the `explayouts_core` services).
 
+Languages
+---------
+
+Block texts can be translated per language (the parameters a block definition lists in `TranslatableParameters[]` of `explayouts.ini`; see the `explayouts` README). The screens of this extension work as follows:
+
+- `explayouts_ui/block_edit` edits the main-language texts of a block, so with a `Language` limitation it needs the layout's main language. Translating is done in the translation mode of the modern editor of `explayouts_ui_api` and in `explayouts/block_edit/<id>/(language)/<code>` of `explayouts`.
+- The optional `Language` limitation on `explayouts_ui/edit` restricts a role to the named content languages. Without it every language is allowed. Translating needs a policy naming that language; changes that belong to no single language (new layouts, rules, templates, settings, imports) need a policy without the limitation. `transfer_import` and `transfer_export` have no `Language` limitation; `rule_edit` and the edit actions of the rules screens need an `edit` policy without a Language limitation.
+- When the database upgrade of `explayouts` 1.5.0 has not been run (`php extension/explayouts/bin/php/upgrade.php -s <siteaccess>`), the dashboard and setup screens show a notice instead of failing.
+
 Layouts transfer
 ----------------
 
@@ -178,6 +187,7 @@ copy of them). The file format and the import rules are described in `extension/
 
   (`exp:layouts` is the alias of `ext:explayouts_ui:layouts`.) Signed in with `--login`, the console checks the same
   policies as the pages.
+- **Translations**: the file is version 2 (`main_language` on a layout, `translations` on a block); older files are accepted and import with the site's main language and no translations. Languages the site has no content language for are kept and listed in the import result. Overwriting or copying a layout from a version 1 file replaces its blocks and with them their translations. Details: `extension/explayouts_core/doc/TRANSFER.md`.
 - **Policies**: `explayouts_ui/transfer_export` and `explayouts_ui/transfer_import`. Before 1.3.22 the import page asked
   for `explayouts_ui/edit`; roles that should keep importing need `explayouts_ui/transfer_import` now (roles with
   `explayouts_ui/*` have it).

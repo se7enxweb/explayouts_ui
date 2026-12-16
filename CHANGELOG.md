@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.39 (2026-12-10)
+
+- Languages: `block_edit` edits the main-language texts and needs the layout's main language under a `Language` limitation; the optional `Language` limitation on the `edit` policy limits a role to the named content languages (`transfer_import` and `transfer_export` have none).
+- The layouts transfer is version 2 (`main_language`, block `translations`); older files are still accepted, and an overwrite or copy from a version 1 file replaces the translations of the target layout with none.
+- Dashboard and setup show a notice while the database upgrade of explayouts 1.5.0 is pending.
+
 ## 1.3.37 (2026-12-02)
 
 - Updated: The admin4 templates, the template editor and the stylesheet use the admin4 palette tokens instead of fixed
