@@ -2,6 +2,10 @@
    Only what admin4's components (.a4-*) cannot do; colours, radii, spacing and type from the --a4-* tokens, so
    light and dark mode follow admin4 (doc/bc/6.0/admin4-styling.md). Class prefix: .explayouts-a4. */
 
+.explayouts-a4 #rules {
+    visibility: visible;
+}
+
 /* Layout cards: the layout type drawing beside the text, the actions at the end. */
 .explayouts-a4 .explayouts-a4-layout {
     display: grid;
