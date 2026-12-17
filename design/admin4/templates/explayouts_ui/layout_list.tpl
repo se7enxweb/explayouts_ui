@@ -49,7 +49,7 @@
             <p class="a4-meta"><code class="a4-code">{$layout.identifier|wash}</code> &middot; <span class="a4-tag">{$layout.layout_type|wash}</span> &middot; {$layout.modified|datetime( 'custom', '%Y-%m-%d %H:%i' )} &middot; {'%count mappings'|i18n( 'design/admin/explayouts_ui/layout_list',, hash( '%count', $mappings ) )}</p>
         </div>
         <div class="a4-actions">
-            <a class="a4-btn a4-btn-small" href={concat( 'explayouts_ui_api/app#layout/', $layout.id )|ezurl}>{'Open'|i18n( 'design/admin/explayouts_ui/dashboard' )}</a>
+            <a class="a4-btn a4-btn-small" href={concat( 'explayouts_ui_api/app#layout/', $layout.id )|ezurl}><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open'|i18n( 'design/admin/explayouts_ui/dashboard' )}</a>
             <a class="a4-btn a4-btn-small a4-btn-ghost" href={concat( 'explayouts_ui/layout_preview/', $layout.id, '/', $layout.status )|ezurl} target="_blank"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview'|i18n( 'design/admin/explayouts_ui/layout_list' )}</a>
             <form method="post" action={'explayouts_ui/layout_list'|ezurl} class="explayouts-a4-inline-form" data-explayouts-confirm="{'Delete this layout and all its zones/blocks?'|i18n( 'design/admin/explayouts_ui/layout_list' )|wash}">
                 <input type="hidden" name="DeleteLayoutID" value="{$layout.id|wash}" />

@@ -54,7 +54,7 @@
             <td><code class="a4-code">{$layout.identifier|wash}</code></td>
             <td>{if eq( $layout.status, 2 )}<span class="a4-badge is-ok">{'Published'|i18n( 'design/admin/explayouts_ui/dashboard' )}</span>{else}<span class="a4-badge">{'Draft'|i18n( 'design/admin/explayouts_ui/dashboard' )}</span>{/if}</td>
             <td class="a4-nowrap">{$layout.modified|datetime( 'custom', '%Y-%m-%d %H:%i' )}</td>
-            <td class="a4-end"><a class="a4-btn a4-btn-small" href={concat( 'explayouts_ui_api/app#layout/', $layout.id )|ezurl}>{'Open'|i18n( 'design/admin/explayouts_ui/dashboard' )}</a></td>
+            <td class="a4-end"><a class="a4-btn a4-btn-small" href={concat( 'explayouts_ui_api/app#layout/', $layout.id )|ezurl}><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'Open'|i18n( 'design/admin/explayouts_ui/dashboard' )}</a></td>
         </tr>
     {/foreach}
     </tbody>

@@ -122,7 +122,7 @@
                                                 <span class="target-value-display">{$targetDisplayValue|wash}</span>
                                             </span>
                                             {if $t.target_value|is_numeric}
-                                                <a href={concat('/content/view/full/',$t.target_value)|ezurl} target="_blank" class="a4-btn a4-btn-small a4-btn-ghost js-view-target">{'View in CMS'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</a>
+                                                <a href={concat('/content/view/full/',$t.target_value)|ezurl} target="_blank" class="a4-btn a4-btn-small a4-btn-ghost js-view-target"><span class="a4-icon a4-bi-box-arrow-in-right" aria-hidden="true"></span>{'View in CMS'|i18n( 'design/admin/explayouts_ui/rule_detail' )}</a>
                                             {/if}
                                         {else}
                                             <span class="settings-value editable-value js-setting-edit" data-setting-type="target" data-setting-id=""><strong>{$targetItemLabel|wash}:</strong> <input class="a4-input" type="text" name="TargetValue[]" value="{$t.target_value|wash}" size="40" title="{$targetDisplayValue|wash}" aria-label="{$targetItemLabel|wash}" /></span>

@@ -26,7 +26,7 @@
 <p class="a4-help">{'Creates the missing explayouts_* tables. Tables that exist already and every other table of the database are left as they are.'|i18n( 'design/admin/explayouts_ui/setup' )}</p>
 <form method="post" action={'explayouts_ui/setup'|ezurl}>
     <div class="a4-actions">
-        <button class="a4-btn a4-btn-primary" type="submit" name="InstallSchema" value="1">{'Install / update schema'|i18n( 'design/admin/explayouts_ui/setup' )}</button>
+        <button class="a4-btn a4-btn-primary" type="submit" name="InstallSchema" value="1"><span class="a4-icon a4-bi-box-arrow-in-down" aria-hidden="true"></span>{'Install / update schema'|i18n( 'design/admin/explayouts_ui/setup' )}</button>
         <a class="a4-btn" href={'explayouts_ui/layout_list'|ezurl}><span class="a4-icon a4-bi-arrow-left" aria-hidden="true"></span>{'Back to layouts'|i18n( 'design/admin/explayouts_ui/setup' )}</a>
     </div>
 </form>
