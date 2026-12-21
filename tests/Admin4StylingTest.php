@@ -116,4 +116,18 @@ class Admin4StylingTest extends TestCase
             $this->assertMatchesRegularExpression( '/' . preg_quote( $def[1], '/' ) . '\s*:/', $dark, "{$def[1]} has no dark value" );
         }
     }
+
+    /**
+     * adminui's style.css (exp_adminui) hides #rules until the layouts UI script shows it; the admin4 mapping list, which
+     * adminui uses, has no such script, so its stylesheet must show it again (pull request #20), as design/admin's does.
+     */
+    public function testTheMappingListIsShownWhereAdminUiHidesIt()
+    {
+        $css = preg_replace( '#/\*.*?\*/#s', '', file_get_contents( dirname( __DIR__ ) . '/design/admin4/stylesheets/explayouts_ui_admin4.css' ) );
+        $this->assertMatchesRegularExpression( '/\.explayouts-a4\s+#rules\s*\{[^}]*visibility\s*:\s*visible/', $css );
+        $tpl = file_get_contents( dirname( __DIR__ ) . '/design/admin4/templates/explayouts_ui/rule_list.tpl' );
+        $this->assertStringContainsString( 'explayouts-a4', $tpl );
+        $this->assertStringContainsString( 'id="rules"', $tpl );
+        $this->assertStringContainsString( "ezcss_require( 'explayouts_ui_admin4.css' )", $tpl );
+    }
 }
