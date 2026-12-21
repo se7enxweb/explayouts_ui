@@ -14,7 +14,7 @@ class explayouts_uiInfo
     public static function info()
     {
         return array( 'Name' => "Exponential Layouts UI",
-                      'Version' => "1.3.39",
+                      'Version' => "1.3.40",
                       'Official status' => "Supported",
                       'Copyright' => "Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.",
                       'License' => "GNU General Public License v2.0 (or any later version)",
