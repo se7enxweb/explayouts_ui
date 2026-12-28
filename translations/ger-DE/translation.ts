@@ -534,6 +534,10 @@
         <source>Open</source>
         <translation>Öffnen</translation>
     </message>
+    <message>
+        <source>History</source>
+        <translation>Verlauf</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/explayouts_ui/parts/layouts_sidebar</name>

@@ -60,7 +60,7 @@ class Dashboard extends \Exponential\Runnable\ModuleView
 
         $upgradePending = \expLayoutsSchemaUpgrade::isPending();
         $tpl = \eZTemplate::factory();
-        $tpl->setVariable( 'schema_upgrade_notice', $upgradePending ? \expLayoutsSchemaUpgrade::pendingNotice() : '' );
+        $tpl->setVariable( 'schema_upgrade_notice', $upgradePending || method_exists( 'expLayoutsSchemaUpgrade', 'missingFeatures' ) ? \expLayoutsSchemaUpgrade::pendingNotice() : '' );
         $tpl->setVariable( 'counts', $counts );
         $tpl->setVariable( 'recent_layouts', $recentLayouts );
 
