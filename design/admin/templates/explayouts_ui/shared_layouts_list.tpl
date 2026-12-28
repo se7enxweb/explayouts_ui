@@ -40,6 +40,7 @@
                                     <button class="nl-btn nl-dropdown-toggle" type="button"><i class="material-icons">more_horiz</i></button>
                                     <ul class="nl-dropdown-menu main-dropdown">
                                         <li><a href={concat('explayouts_ui/layout_preview/',$layout.id,'/',$layout.status)|ezurl} target="_blank"><i class="material-icons explui-icon-inline">visibility</i> {'Preview'|i18n( 'design/admin/explayouts_ui/shared_layouts_list' )}</a></li>
+                                        {if $has_history}<li><a href={concat('explayouts/layout_history/',$layout.id)|ezurl}><i class="material-icons explui-icon-inline">history</i> {'History'|i18n( 'design/admin/explayouts_ui/layout_list' )}</a></li>{/if}
                                     </ul>
                                 </div>
                             </div>

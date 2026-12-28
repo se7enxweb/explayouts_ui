@@ -166,6 +166,8 @@ class SharedLayoutsList extends \Exponential\Runnable\ModuleView
         $layouts = class_exists( 'expAdminPagination' )
                 ? \expAdminPagination::page( $layouts, $pageOffset, $pageLimit )
                 : $layouts;
+        // the history view of explayouts 1.6
+        $tpl->setVariable( 'has_history', class_exists( 'expLayoutsHistory' ) );
         $tpl->setVariable( 'layouts', $layouts );
         $tpl->setVariable( 'page_count', $pageCount );
         $tpl->setVariable( 'limit', $pageLimit );

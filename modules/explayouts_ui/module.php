@@ -64,7 +64,8 @@ $ViewList['layout_preview'] = array(
     'script' => 'preview.php',
     'functions' => array( 'read' ),
     'default_navigation_part' => 'ezexplayoutsuinavigationpart',
-    'params' => array( 'LayoutID', 'Status' )
+    'params' => array( 'LayoutID', 'Status' ),
+    'unordered_params' => array( 'version' => 'Version' )
 );
 
 $ViewList['setup'] = array(

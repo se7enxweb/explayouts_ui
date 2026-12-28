@@ -126,7 +126,19 @@ class Preview extends \Exponential\Runnable\ModuleView
         if ( !$layout )
             return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_NOT_FOUND, 'kernel' ) );
 
-        $prepared = \expLayoutsRenderer::prepareLayout( $layout, $status );
+        $versionNumber = isset( $Params['Version'] ) ? (int)$Params['Version'] : 0;
+        if ( $versionNumber > 0 )
+        {
+            // a replaced version of the layout, kept by explayouts 1.6 (expLayoutsHistory)
+            $version = class_exists( 'expLayoutsHistory' ) ? \expLayoutsHistory::version( $layout, $versionNumber ) : null;
+            if ( !$version )
+                return $this->viewResult( isset( $Result ) ? $Result : null,  $module->handleError( \eZError::KERNEL_NOT_FOUND, 'kernel' ) );
+            $prepared = \expLayoutsHistory::prepare( $version );
+        }
+        else
+        {
+            $prepared = \expLayoutsRenderer::prepareLayout( $layout, $status );
+        }
 
 
         // Resolved after the siteaccess switch below, so the IndexPage fallback reads

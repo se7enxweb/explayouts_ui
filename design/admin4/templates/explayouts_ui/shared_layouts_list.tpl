@@ -29,6 +29,7 @@
         </div>
         <div class="a4-actions">
             <a class="a4-btn a4-btn-small a4-btn-ghost" href={concat( 'explayouts_ui/layout_preview/', $layout.id, '/', $layout.status )|ezurl} target="_blank"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Preview'|i18n( 'design/admin/explayouts_ui/shared_layouts_list' )}</a>
+            {if $has_history}<a class="a4-btn a4-btn-small a4-btn-ghost" href={concat( 'explayouts/layout_history/', $layout.id )|ezurl}><span class="a4-icon a4-bi-clock-history" aria-hidden="true"></span>{'History'|i18n( 'design/admin/explayouts_ui/layout_list' )}</a>{/if}
         </div>
     </li>
 {/foreach}
