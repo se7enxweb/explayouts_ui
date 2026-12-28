@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.3.41 (2026-12-28)
 
 - Added: History in the menu of a layout (layout list and shared layouts) opens the versions a publish replaced, with an explayouts that keeps them (`explayouts/layout_history`). `layout_preview/<layout id>/2/(version)/<n>` previews such a version in the site's design.
+- Updated: The block form leaves out the stored copy of the display settings (visibility, page cache, languages), which are edited in the layout editor.
 
 ## 1.3.40 (2026-12-21)
 
